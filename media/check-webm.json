@@ -1,0 +1,33 @@
+{
+  "filename": "light.webm",
+  "bytes": 404460,
+  "sha256": "c8b64955cd00ffc4b45a520cdb4b6b78531bbe4e935b77509c3657e8248e3543",
+  "duration_seconds": 16.008,
+  "streams": [
+    {
+      "codec_type": "video",
+      "codec_name": "vp9",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1"
+    },
+    {
+      "codec_type": "audio",
+      "codec_name": "opus",
+      "avg_frame_rate": "0/0",
+      "sample_rate": "48000",
+      "channels": 1
+    }
+  ],
+  "has_video": true,
+  "has_audio": true,
+  "full_decode_passed": true,
+  "source_stable_during_check": true,
+  "limit_bytes": 4000000,
+  "under_limit": true,
+  "expected_duration": 16.0,
+  "duration_matches": true,
+  "file_checks_passed": true,
+  "visual_review": "not_performed",
+  "listening_review": "not_performed"
+}

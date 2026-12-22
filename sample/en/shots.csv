@@ -1,0 +1,5 @@
+﻿shot_id,source,in_us,out_us,start_us,end_us,narration_id,on_screen_text,status
+S01,light.mp4,0,4000000,0,4000000,,Which two colors do you see?,illustration
+S02,light.mp4,4000000,8000000,4000000,8000000,,What color appears in the overlap?,illustration
+S03,light.mp4,8000000,12000000,8000000,12000000,,Where exactly does white appear?,illustration
+S04,light.mp4,12000000,16000000,12000000,16000000,,Will the center stay white without blue?,illustration

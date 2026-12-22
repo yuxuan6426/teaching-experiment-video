@@ -1,0 +1,107 @@
+{
+  "source": "light.mp4",
+  "duration_us": 16000000,
+  "kind": "simulation",
+  "warning": [
+    "RGB 颜色示意。实拍结论要回看原片，记录光源配比、曝光和白平衡。",
+    "RGB illustration. Check source footage, light balance, exposure and white balance before reporting observations."
+  ],
+  "stages": [
+    {
+      "at": 0,
+      "end": 4000000,
+      "short": [
+        "分开",
+        "Separate"
+      ],
+      "action": [
+        "先分开红光和绿光。",
+        "Begin with red and green apart."
+      ],
+      "result": [
+        "能看到两个分开的光斑。",
+        "The two patches are separate."
+      ],
+      "explain": [
+        "先辨认两个独立的颜色通道。",
+        "Identify each channel before combining them."
+      ],
+      "cue": [
+        "先看两束光各是什么颜色。",
+        "Which two colors do you see?"
+      ]
+    },
+    {
+      "at": 4000000,
+      "end": 8000000,
+      "short": [
+        "重叠",
+        "Overlap"
+      ],
+      "action": [
+        "让红、绿两个光斑靠近并重叠。",
+        "Bring the red and green patches together."
+      ],
+      "result": [
+        "重叠区域呈黄色，两边仍为红色和绿色。",
+        "The overlap is yellow. Red and green remain at the sides."
+      ],
+      "explain": [
+        "在 RGB 示意中，叠加红、绿通道得到黄色。",
+        "In this RGB model, red and green together give yellow."
+      ],
+      "cue": [
+        "交叠的地方变成了什么颜色？",
+        "What color appears in the overlap?"
+      ]
+    },
+    {
+      "at": 8000000,
+      "end": 12000000,
+      "short": [
+        "加蓝",
+        "Add blue"
+      ],
+      "action": [
+        "保持红、绿通道点亮，逐渐加入蓝光。",
+        "Keep red and green on, then add blue."
+      ],
+      "result": [
+        "三色共同覆盖的区域变白，旁边出现青色和品红。",
+        "The center becomes white. Cyan and magenta appear alongside it."
+      ],
+      "explain": [
+        "这里三个通道取相同的最大值。真实画面的颜色还受光强和相机设置影响。",
+        "All three channels reach the same maximum here. Lighting and camera settings affect a real recording."
+      ],
+      "cue": [
+        "找一找，白色只出现在哪里？",
+        "Where exactly does white appear?"
+      ]
+    },
+    {
+      "at": 12000000,
+      "end": 16000000,
+      "short": [
+        "撤蓝",
+        "Remove blue"
+      ],
+      "action": [
+        "逐渐关掉蓝色通道，再看中心。",
+        "Fade out blue and look at the center again."
+      ],
+      "result": [
+        "原来的白色区域重新显出黄色。",
+        "Yellow returns where white was visible."
+      ],
+      "explain": [
+        "回到两通道状态，比较加蓝前后的画面。",
+        "Compare this two-channel state with the view before blue was added."
+      ],
+      "cue": [
+        "蓝光撤掉后，中心还会是白色吗？",
+        "Will the center stay white without blue?"
+      ]
+    }
+  ]
+}

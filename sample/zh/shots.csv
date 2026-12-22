@@ -1,0 +1,5 @@
+﻿shot_id,source,in_us,out_us,start_us,end_us,narration_id,on_screen_text,status
+S01,light.mp4,0,4000000,0,4000000,,先看两束光各是什么颜色。,illustration
+S02,light.mp4,4000000,8000000,4000000,8000000,,交叠的地方变成了什么颜色？,illustration
+S03,light.mp4,8000000,12000000,8000000,12000000,,找一找，白色只出现在哪里？,illustration
+S04,light.mp4,12000000,16000000,12000000,16000000,,蓝光撤掉后，中心还会是白色吗？,illustration
