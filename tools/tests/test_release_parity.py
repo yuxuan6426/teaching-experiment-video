@@ -41,6 +41,30 @@ class ParityTests(unittest.TestCase):
         path.write_bytes(path.read_bytes().replace(b"\n", b"\r\n"))
         self.assertTrue(parity.verify(self.root, self.baseline)["ok"])
 
+    def test_duplicate_files_do_not_collapse_into_a_valid_dict(self):
+        self.baseline["files"].append(self.baseline["files"][0].copy())
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            self.kinds()
+
+    def test_declared_archive_count_is_checked(self):
+        self.baseline["lenovo_archive"]["file_count"] = 37
+        with self.assertRaisesRegex(ValueError, "count"):
+            self.kinds()
+
+    def test_bad_archive_metadata_is_an_input_error(self):
+        self.baseline["lenovo_archive"]["bytes"] = True
+        with self.assertRaisesRegex(ValueError, "size"):
+            self.kinds()
+
+    def test_path_and_digest_validation(self):
+        entry = self.baseline["files"][1]
+        entry["lenovo_sha256"] = "a"
+        with self.assertRaisesRegex(ValueError, "sha256"):
+            self.kinds()
+        entry["path"] = "scripts/../SKILL.md"
+        with self.assertRaisesRegex(ValueError, "path"):
+            self.kinds()
+
     def test_changed_runtime_is_rejected(self):
         (self.root / "scripts/main.py").write_text('print("changed")\n', encoding="utf-8")
         self.assertIn("content_drift", self.kinds())

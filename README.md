@@ -4,12 +4,40 @@
 
 [![自动验证](https://github.com/yuxuan6426/teaching-experiment-video/actions/workflows/tests.yml/badge.svg)](https://github.com/yuxuan6426/teaching-experiment-video/actions/workflows/tests.yml) · **Skill 1.1.0** · [MIT License](LICENSE)
 
+[English](README.en.md) · [产品与用法](https://yuxuan6426.github.io/teaching-experiment-video/) · [检索与复用](docs/agent.md) · [Agent](AGENTS.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-zh-dark.svg">
+  <img src="docs/reuse/cover-zh-light.svg" width="100%" alt="教学实验视频 · 观察、分镜与交付 · 4 shots  /  16 s  /  24 fps">
+</picture>
+
+## 把实验里的关键几秒，剪成学生能跟上的一课
+
+先让学生看，再让他们解释。用 16 秒三色光示例练习选片，或在浏览器本地打开有权使用的录像。把看见的动作、现象和解释分栏记录，导出带时间码的证据表和分镜表，接着用技能制作旁白、字幕和剪映草稿。
+
+[打开选片台](https://yuxuan6426.github.io/teaching-experiment-video/) · [下载 16 秒示意片](https://yuxuan6426.github.io/teaching-experiment-video/media/light.mp4) · [示例和字段](docs/light-lab.md) · [复用任务](docs/agent.md)
+
+先在第 8 秒暂停，让学生预测加蓝后中心的颜色。对照第 3、4 镜头的观察和解释。网页选片台与 `tools/` 是仓库扩展，1.1.0 发行包的 36 个功能文件保持原样。
+
+## 交给 AI 助手
+
+> 使用 https://github.com/yuxuan6426/teaching-experiment-video 的本地副本。先读 AGENTS.md，保留已有改动。在仓库根目录运行 `python tools/reuse.py show cutlist`。检查四镜头示例，报告源片时长、成片时长。读取 examples/rgb/lesson.json 中第 3 段的课堂提问。区分示意和拍摄证据。附上命令、源文件和行号，标明未核实项。保留原片和在编草稿，不上传素材，不触发付费服务。
+
+本地检索仅需 Python 3.11+，无需联网。
+
+```sh
+python tools/reuse.py list
+python tools/reuse.py show cutlist
+python -B tools/cutlist.py demo
+```
+
+4 段合计 16,000,000 微秒，第 3 段请学生找出白色区域。画面仍需回放。 [查看源文件](https://github.com/yuxuan6426/teaching-experiment-video/blob/main/tools/cutlist.py#L44)
+
+[agent.json](agent.json) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [任务与验证](docs/agent.md)
+
 ![从真实录像到成片交付的教学实验视频工作台概念图](docs/images/cover.png)
 
-<table>
-<tr><th>5 集课程作品</th><th>6 个制作环节</th><th>3 条生图路径</th><th>1 个技能入口</th></tr>
-<tr><td align="center">力学 · 电磁学 · 光学</td><td align="center">观察证据到验收归档</td><td align="center">Agent · 浏览器 · 百炼</td><td align="center"><a href="SKILL.md">读取 SKILL.md 开始</a></td></tr>
-</table>
+**5 集课程作品** · 力学、电磁学、光学。用 6 个环节从观察走到交付。按需要从 3 条生图路径中选择，通过 [SKILL.md](SKILL.md) 接手。
 
 一只闭合金属环跃起，带切口的环留在底部；三束色光相遇，交叠区域出现新的颜色。实验的吸引力就在这些值得停下来观察的瞬间。本项目把制作这些课堂视频时反复使用的方法，整理为一个自包含的 Agent Skill：核对原片、设计分镜、生成插图、制作配音与字幕、编排剪映草稿，再检查和归档成片。
 

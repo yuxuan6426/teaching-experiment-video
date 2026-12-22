@@ -1,0 +1,70 @@
+# teaching-experiment-video
+
+> Turn a classroom recording into a sequence students can follow. Try the 16-second RGB example or open an authorized local video. Record the action, observation and explanation separately. Export two timed CSVs for the next steps in narration, captions and editing.
+
+- [Repository](https://github.com/yuxuan6426/teaching-experiment-video)
+- [中英文任务指南](https://yuxuan6426.github.io/teaching-experiment-video/)
+- [English guide](https://yuxuan6426.github.io/teaching-experiment-video/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/teaching-experiment-video/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/teaching-experiment-video/agent.json)
+- [Extended context](https://yuxuan6426.github.io/teaching-experiment-video/llms-full.txt)
+
+先让学生看，再让他们解释。用 16 秒三色光示例练习选片，或在浏览器本地打开有权使用的录像。把看见的动作、现象和解释分栏记录，导出带时间码的证据表和分镜表，接着用技能制作旁白、字幕和剪映草稿。
+
+Python 3.11+ · python tools/reuse.py list · python tools/reuse.py show cutlist
+保留原片和在编草稿，不上传素材，不触发付费服务。 Preserve source files and active drafts. Keep footage local and leave paid services off.
+
+## cutlist · 核对四个镜头能否连续剪接 / Check all four cuts
+
+[tools/cutlist.py](https://github.com/yuxuan6426/teaching-experiment-video/blob/main/tools/cutlist.py#L44)
+python tools/reuse.py show cutlist
+第 3 镜使用原片第 8 至 12 秒。示例两张表以整数微秒计时，镜号顺序决定成片。 Shot 3 uses seconds 8 to 12. Both tables use integer microseconds. Row order sets the timeline.
+4 段合计 16,000,000 微秒，第 3 段请学生找出白色区域。画面仍需回放。 Four cuts total 16,000,000 µs. Shot 3 asks where white appears. Review playback separately.
+
+## evidence · 把三色光的观察和解释分开 / Separate observation and interpretation
+
+[references/workflow.md](https://github.com/yuxuan6426/teaching-experiment-video/blob/main/references/workflow.md#L7)
+python tools/reuse.py show evidence
+原片中能看到的颜色与加色模型的预测分开记录。 Keep the observed color separate from what an additive model predicts.
+能演示 RGB 通道叠加。需核对光源强度、曝光和白平衡。 The model illustrates RGB addition. Check light levels, exposure and white balance.
+
+## resume · 从已有教学项目继续 / Resume an existing lesson
+
+[references/execution.md](https://github.com/yuxuan6426/teaching-experiment-video/blob/main/references/execution.md#L11)
+python tools/reuse.py show resume
+项目初始化器生成证据表和镜头表的表头。 The initializer creates empty evidence and shot templates.
+先读 state.json，再检查 evidence/index.csv 与 storyboard/shots.csv。 Read state.json and inspect evidence/index.csv and storyboard/shots.csv.
+
+## audio · 让旁白和字幕共用真实时间 / Align captions with real audio
+
+[references/audio.md](https://github.com/yuxuan6426/teaching-experiment-video/blob/main/references/audio.md#L26)
+python tools/reuse.py show audio
+合成时长与导入时长需区分。时间槽过短时脚本会拒绝截断。 The timeline includes padding. A slot shorter than its speech is rejected.
+复核 placement.json 和音频哈希，修正脚本或时长，字幕与最终音频对齐。 Review placement.json and audio hashes, revise the script or timing and align against final audio.
+
+## draft · 交接一个可回放的剪辑副本 / Hand off a playable copy
+
+[references/draft.md](https://github.com/yuxuan6426/teaching-experiment-video/blob/main/references/draft.md#L9)
+python tools/reuse.py show draft
+草稿交接依赖原件保留、备份和目标软件的播放检查。 A handoff requires the original, a backup and playback in the target editor.
+区分文件就绪与在目标版本中实际播放通过。 Distinguish files ready for import from confirmed playback.
+
+## audit · 检查导出件的两个轨道 / Check the export tracks
+
+[examples/rgb/check-mp4.json](https://github.com/yuxuan6426/teaching-experiment-video/blob/main/examples/rgb/check-mp4.json#L24)
+python tools/reuse.py show audit
+检查器完整解码视频和音频，报告时长、字节数与摘要。 The checker fully decodes the streams and records duration, size and digest.
+示例为 1280×720、24 帧每秒、16 秒。另行检查画面、提示音和转场。 The sample is 1280×720, 24 fps and 16 seconds. Review images, tones and transitions separately.
+
+## parity · 核对 1.1.0 的原包范围 / Check the 1.1.0 source boundary
+
+[docs/release-parity.md](https://github.com/yuxuan6426/teaching-experiment-video/blob/main/docs/release-parity.md#L9)
+python tools/reuse.py show parity
+原包只接受记录过的元数据和换行适配。 Only documented metadata and line-ending adjustments are allowed.
+默认检查 36 份文件，只有显式传入附件才检查原包。 The default checks 36 files. An original attachment is checked only when supplied.
+
+课堂结论需要回到有授权的原片。示例中的 RGB 光斑和四次提示音由代码生成。实拍的亮度、曝光和白平衡要单独检查。 Base each claim on a recording you have permission to use. The RGB spots and four cue tones are generated. Check lighting, exposure and white balance against the original camera footage.
+
+浏览器只整理单一源片的原速取段。云配音、识别和生图需另行配置和授权，剪映成片需在目标版本回放。 The editor prepares normal-speed cuts from one source. Cloud speech, transcription and images require separate setup and consent. Review the final export in the target editor.
+
+缪雨轩 · 原创代码和示例 MIT · 第三方组件 Apache-2.0 · 课程视频保留原有权利 Yuxuan Miao · Original code and sample MIT · Third-party component Apache-2.0 · Original course video rights apply

@@ -1,0 +1,33 @@
+{
+  "filename": "light.mp4",
+  "bytes": 536675,
+  "sha256": "f47ba9365a221a3496d4a31bfc27d58cf3b4080cdc2ba36cb13c1374cb52df5d",
+  "duration_seconds": 16,
+  "streams": [
+    {
+      "codec_type": "video",
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1"
+    },
+    {
+      "codec_type": "audio",
+      "codec_name": "aac",
+      "avg_frame_rate": "0/0",
+      "sample_rate": "48000",
+      "channels": 1
+    }
+  ],
+  "has_video": true,
+  "has_audio": true,
+  "full_decode_passed": true,
+  "source_stable_during_check": true,
+  "limit_bytes": 4000000,
+  "under_limit": true,
+  "expected_duration": 16,
+  "duration_matches": true,
+  "file_checks_passed": true,
+  "visual_review": "not_performed",
+  "listening_review": "not_performed"
+}

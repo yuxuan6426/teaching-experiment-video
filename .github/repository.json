@@ -1,0 +1,20 @@
+{
+  "repository": "yuxuan6426/teaching-experiment-video",
+  "homepage": "https://www.yuxuan.wiki/",
+  "description": "从真实实验录像到教学故事：环境预检、三路生图、配音字幕、剪映草稿与成片验收的一体化 Agent Skill。",
+  "topics": [
+    "agent-skills",
+    "educational-video",
+    "jianying",
+    "physics-education",
+    "python",
+    "video-editing",
+    "storyboard",
+    "ffmpeg",
+    "video-production",
+    "subtitles",
+    "classroom",
+    "science-education",
+    "offline-first"
+  ]
+}

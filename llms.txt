@@ -15,3 +15,19 @@ An agent skill for evidence-based teaching videos from real experiment footage.
 - Author: https://www.yuxuan.wiki/
 
 Read the relevant reference for the active stage. Preserve the user's project and current progress. Runtime configuration is created locally by bootstrap.
+
+## 离线检索 / Offline retrieval
+
+> Turn a classroom recording into a sequence students can follow. Try the 16-second RGB example or open an authorized local video. Record the action, observation and explanation separately. Export two timed CSVs for the next steps in narration, captions and editing.
+
+- [Repository](https://github.com/yuxuan6426/teaching-experiment-video)
+- [中英文任务指南](https://yuxuan6426.github.io/teaching-experiment-video/)
+- [English guide](https://yuxuan6426.github.io/teaching-experiment-video/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/teaching-experiment-video/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/teaching-experiment-video/agent.json)
+- [Extended context](https://yuxuan6426.github.io/teaching-experiment-video/llms-full.txt)
+
+先让学生看，再让他们解释。用 16 秒三色光示例练习选片，或在浏览器本地打开有权使用的录像。把看见的动作、现象和解释分栏记录，导出带时间码的证据表和分镜表，接着用技能制作旁白、字幕和剪映草稿。
+
+Python 3.11+ · python tools/reuse.py list · python tools/reuse.py show cutlist
+保留原片和在编草稿，不上传素材，不触发付费服务。 Preserve source files and active drafts. Keep footage local and leave paid services off.
