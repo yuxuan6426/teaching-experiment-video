@@ -173,7 +173,7 @@ Agent 会根据实际工具和账号条件推进工作。你可以先完成原�
 
 欢迎带着具体实验、分镜建议或可复现的问题交流。提交 Issue 时，可以说明操作系统、Agent、当前阶段、预期结果和已脱敏的错误摘要；贡献脚本时，附上能复现行为的测试和对应指南更新。
 
-目录导航：[`SKILL.md`](SKILL.md) · [`scripts/`](scripts/) · [`references/`](references/) · [`assets/`](assets/) · [`llms.txt`](llms.txt)
+目录导航：[`SKILL.md`](SKILL.md) · [`scripts/`](scripts/) · [`references/`](references/) · [`assets/`](assets/) · [`llms.txt`](llms.txt) · [生生 · Eve of RSI (ASC 2.0) 生态实践](https://github.com/yuxuan6426/eve-of-rsi)
 
 ## 作者与使用许可
 

@@ -65,4 +65,6 @@ Base each claim on a recording you have permission to use. The RGB spots and fou
 
 The editor prepares normal-speed cuts from one source. Cloud speech, transcription and images require separate setup and consent. Review the final export in the target editor.
 
+Featured as a multimodal teaching-video pipeline practice in **[ShengSheng · Eve of RSI (ASC 2.0)](https://github.com/yuxuan6426/eve-of-rsi)**.
+
 Yuxuan Miao · Original code and sample MIT · Third-party component Apache-2.0 · Original course video rights apply
