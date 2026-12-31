@@ -1,144 +1,156 @@
 <!doctype html>
 <html lang="zh-CN" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' blob:; img-src 'self' data:; script-src 'self'; style-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'; connect-src 'none'">
-<meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>把实验里的关键几秒，剪成学生能跟上的一课</title>
-<meta name="description" content="先让学生看，再让他们解释。用 16 秒三色光示例练习选片，或在浏览器本地打开有权使用的录像。把看见的动作、现象和解释分栏记录，导出带时间码的证据表和分镜表，接着用技能制作旁白、字幕和剪映草稿。">
-<link rel="stylesheet" href="styles.css">
-<script src="course.js" defer></script>
-<script src="entries.js" defer></script>
-<script src="app.js" defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>teaching-experiment-video — 教学实验视频制作技能</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body id="top">
-<a class="skip" href="#story"><span lang="zh-CN" class="zh">跳到正文</span><span lang="en" class="en">Skip to content</span></a>
-<header class="mast"><nav class="shell">
-<a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 10H31V29H3Z M4 9L28 2L30 7L6 14Z M10 8L14 11M18 5L22 9" stroke="currentColor" stroke-width="1.8"/><path d="M14 15L23 20L14 25Z" fill="var(--accent)"/></svg><span>实验剪辑室</span></a>
-<div class="links"><a href="#studio"><span lang="zh-CN" class="zh">选片</span><span lang="en" class="en">Editor</span></a><a href="#steps"><span lang="zh-CN" class="zh">做成课</span><span lang="en" class="en">Workflow</span></a><a href="#find"><span lang="zh-CN" class="zh">找命令</span><span lang="en" class="en">Tasks</span></a></div>
-<div class="switches"><a href="https://github.com/yuxuan6426/teaching-experiment-video" aria-label="GitHub">GitHub ↗</a>
-<button id="language" data-i18n="switch" aria-label="Switch language / 切换语言">EN</button>
-<button id="theme" data-i18n="theme" aria-label="Switch theme / 切换配色">深色</button></div>
-</nav></header>
-<main id="story">
-<section class="shell opening">
- <div class="hook"><span class="eyebrow"><span lang="zh-CN" class="zh">教学实验视频制作 · Agent Skill</span><span lang="en" class="en">Teaching Experiment Video · Agent Skill</span></span>
- <h1><span class="zh">抓住实验里的<br>关键几秒。</span><span class="en" lang="en">Find the few seconds that teach the lesson.</span></h1>
- <p class="lede"><span lang="zh-CN" class="zh">做物理实验课，剪视频时最容易丢掉的是让学生自己观察的时间。先留下动作和现象，再安排提问、旁白和字幕。</span><span lang="en" class="en">Give students time to notice what changed. Keep the action and the result in view before adding a question, narration or captions.</span></p>
- <p><span lang="zh-CN" class="zh">用这段三色光示意练一次选片。你也可以打开自己的录像，标记入点和出点，拿到两张可编辑的表。</span><span lang="en" class="en">Try this RGB illustration or open a recording you have permission to use. Mark the cuts and take home an observation log and a shot list.</span></p>
- <div class="actions"><a class="cta primary" id="to-studio" href="#studio"><span lang="zh-CN" class="zh">编辑四个镜头</span><span lang="en" class="en">Edit the four shots</span> ↓</a><button class="cta" id="my-film"><span lang="zh-CN" class="zh">用我的录像</span><span lang="en" class="en">Open local video</span></button></div>
- <div class="credit"><span lang="zh-CN" class="zh">缪雨轩 · 淮南师范学院</span><span lang="en" class="en">Yuxuan Miao · Huainan Normal University</span>　<a href="https://www.douyin.com/collection/7691177993527363599/1" rel="noreferrer"><span lang="zh-CN" class="zh">看五集原作</span><span lang="en" class="en">Five course films</span> ↗</a></div>
- </div>
- <figure class="screening" id="watch">
-  <div class="slate"><span><span lang="zh-CN" class="zh">三色光 · 教学示意</span><span lang="en" class="en">Additive light · Simulation</span></span><b>00:16　24 FPS</b></div>
-  <div class="theater"><video id="movie" controls playsinline preload="auto" poster="media/light.png" data-label="三色光加色混合示意，四次提示音，无旁白|Additive RGB simulation with four cue tones and no speech"><source src="media/light.webm" type="video/webm"><source src="media/light.mp4" type="video/mp4"></video><button id="start-film" hidden><span class="play-label">▶ <span lang="zh-CN" class="zh">播放示例</span><span lang="en" class="en">Play film</span></span></button></div>
-  <div id="chapters"></div>
-  <figcaption>
-   <b id="ask"></b><p id="happens"></p>
-   <div class="picks"><a href="media/light.mp4" download><span lang="zh-CN" class="zh">下载示意片</span><span lang="en" class="en">Get the clip</span> ↓</a><a href="media/check-mp4.json"><span lang="zh-CN" class="zh">解码报告</span><span lang="en" class="en">File check</span> ↗</a><span><span lang="zh-CN" class="zh">合成画面 · 提示音</span><span lang="en" class="en">Simulation · Cue tones</span></span></div>
-  </figcaption>
- </figure>
-</section>
-<section class="cut" id="studio">
- <div class="shell">
-  <div class="end-title">
-   <div><span class="eyebrow"><span lang="zh-CN" class="zh">浏览器选片台</span><span lang="en" class="en">Browser editor</span></span><h2><span lang="zh-CN" class="zh">先记下你看到了什么</span><span lang="en" class="en">Write down what you saw</span></h2></div>
-   <p><span lang="zh-CN" class="zh">只打开有权使用的片段。视频在本页播放，选取和笔记都留在当前标签页。关闭、换片或刷新前，请下载两张表。</span><span lang="en" class="en">Use authorized footage. The file plays locally. Selections and notes stay in this tab. Download both tables before replacing the video or closing or refreshing the page.</span></p>
-  </div>
-  <div class="sourcebar">
-   <div><strong id="source-name"></strong><span id="source-time"></span></div>
-   <div class="buttons"><button id="demo-choice"><span lang="zh-CN" class="zh">示例</span><span lang="en" class="en">Example</span></button><button id="local-choice" hidden><span lang="zh-CN" class="zh">我的录像</span><span lang="en" class="en">My clip</span></button><button id="choose"><span lang="zh-CN" class="zh">选择本地视频</span><span lang="en" class="en">Choose video</span></button></div>
-   <input type="file" id="footage" accept="video/*" hidden>
-  </div>
-  <p id="file-error" role="alert" hidden></p>
-  <nav id="segments" data-label="选择镜头|Choose a shot"></nav>
-  <div class="edit">
-   <div class="left">
-    <video id="monitor" controls playsinline preload="auto" data-label="选片预览|Edit preview"></video>
-    <div class="buttons transport">
-     <button id="preview-cut">▷ <span lang="zh-CN" class="zh">播放选段</span><span lang="en" class="en">Play cut</span></button>
-     <button id="mark-in">[ <span lang="zh-CN" class="zh">设为入点</span><span lang="en" class="en">Mark in</span></button>
-     <button id="mark-out"><span lang="zh-CN" class="zh">设为出点</span><span lang="en" class="en">Mark out</span> ]</button>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark"></span>
+        <span data-i18n="brand.title">teaching-experiment-video</span>
+        <span class="brand-tag">SKILL 1.1.0 · MIT</span>
+      </a>
+      <nav class="nav-actions" aria-label="Primary">
+        <a class="nav-link" href="#lab" data-i18n="nav.lab">核心交互</a>
+        <a class="nav-link" href="#architecture" data-i18n="nav.arch">系统蓝图</a>
+        <a class="nav-link" href="#ecosystem" data-i18n="nav.links">资源与生态</a>
+        <a class="nav-link" href="#prompt" data-i18n="nav.prompt">AI 接入</a>
+        <button type="button" class="ctrl-btn" id="lang-toggle">EN</button>
+        <button type="button" class="ctrl-btn" id="theme-toggle">DARK</button>
+      </nav>
     </div>
-    <div class="range"><label><span lang="zh-CN" class="zh">入点（秒）</span><span lang="en" class="en">In (seconds)</span><input type="number" min="0" step="0.000001" inputmode="decimal" id="start-time"></label>
-     <label><span lang="zh-CN" class="zh">出点（秒）</span><span lang="en" class="en">Out (seconds)</span><input type="number" min="0" step="0.000001" inputmode="decimal" id="end-time"></label>
-    </div>
-    <p id="cut-info"></p>
-    <p id="example-note"><span lang="zh-CN" class="zh">四段均为 RGB 示意，原速播放。蓝光加入前，在第 8 秒暂停，让学生先预测重叠处的颜色。</span><span lang="en" class="en">All four clips use the RGB simulation at normal speed. Pause at eight seconds and ask students to predict the color before blue is added.</span></p>
-    <p hidden id="alias"></p>
-   </div>
-   <div class="right">
-    <div class="line"><strong id="shot-id"></strong><span id="shot-status"></span></div>
-    <div class="notes">
-     <label><span lang="zh-CN" class="zh">做了什么操作？</span><span lang="en" class="en">What changed?</span><textarea rows="2" maxlength="400" id="action"></textarea></label>
-     <label><span lang="zh-CN" class="zh">画面里能看见什么？</span><span lang="en" class="en">What is visible?</span><textarea rows="2" maxlength="400" id="result"></textarea></label>
-     <label><span lang="zh-CN" class="zh">怎么解释？</span><span lang="en" class="en">How would you explain it?</span><textarea rows="2" maxlength="400" id="explain"></textarea></label>
-     <label><span lang="zh-CN" class="zh">镜头有什么局限？</span><span lang="en" class="en">What are the limitations?</span><textarea rows="2" maxlength="400" id="captureLimits"></textarea></label>
-     <label><span lang="zh-CN" class="zh">留给学生的问题</span><span lang="en" class="en">Question for the class</span><textarea rows="2" maxlength="400" id="cue"></textarea></label>
-    </div>
-    <div class="buttons"><button id="move-up">↑ <span lang="zh-CN" class="zh">提前</span><span lang="en" class="en">Earlier</span></button><button id="move-down">↓ <span lang="zh-CN" class="zh">推后</span><span lang="en" class="en">Later</span></button><button id="remove"><span lang="zh-CN" class="zh">移除</span><span lang="en" class="en">Remove</span></button><button id="restore" hidden><span lang="zh-CN" class="zh">撤销移除</span><span lang="en" class="en">Undo removal</span></button><button id="append">＋ <span lang="zh-CN" class="zh">加一段</span><span lang="en" class="en">Add cut</span></button></div>
-   </div>
-  </div>
-  <div class="deliver">
-   <div><strong id="total-edit"></strong><p id="check" role="status"></p></div>
-   <div class="buttons"><button class="cta" id="export-index"><span lang="zh-CN" class="zh">证据表</span><span lang="en" class="en">Observation log</span> ↓</button><button class="cta primary" id="export-shots"><span lang="zh-CN" class="zh">分镜表</span><span lang="en" class="en">Shot list</span> ↓</button></div>
-  </div>
-  <details class="check-locally">
-   <summary><span lang="zh-CN" class="zh">两张表怎么用？</span><span lang="en" class="en">How do the two tables work?</span></summary>
-   <p><span lang="zh-CN" class="zh">证据表把操作、现象、解释和限制分开。分镜表按当前顺序排列，保留每段的原片起止点，自动算出在成片中的位置。两表时间均为整数微秒。</span><span lang="en" class="en">The observation log separates action, result, explanation and limits. The shot list keeps source in and out points and computes each cut’s position in sequence. Both tables use integer microseconds.</span></p>
-   <p><span lang="zh-CN" class="zh">下载两张表，在仓库根目录运行以下命令，把文件名换成实际路径。下方命令使用当前源片总时长。</span><span lang="en" class="en">Download both tables. From the repository root, replace the filenames with your local paths. The command uses the full source duration.</span></p>
-   <code id="check-command"></code><button class="textlink" id="copy-check"><span lang="zh-CN" class="zh">复制检查命令</span><span lang="en" class="en">Copy check</span></button>
-   <p><span lang="zh-CN" class="zh">只检查单一源片的原速连续剪接。请把真实文件名与别名的对应关系留在本机，复核后合并到项目，保留已有行。</span><span lang="en" class="en">Checks cover continuous 1× edits from one source. Keep the alias mapping locally. Review and merge the rows into your project without replacing existing work.</span></p>
-  </details>
- </div>
-</section>
-<section class="shell breath" id="steps">
- <div class="end-title">
-  <div><span class="eyebrow"><span lang="zh-CN" class="zh">从课堂问题到成片</span><span lang="en" class="en">From a question to a film</span></span><h2><span lang="zh-CN" class="zh">把选段交给制作流程</span><span lang="en" class="en">Take your cuts into production</span></h2></div>
-  <p><span lang="zh-CN" class="zh">网页负责选片和记录。仓库里的 Agent Skill 能接着做配音、字幕、草稿编排和成片核验。按自己的制作进度选入口。</span><span lang="en" class="en">This page prepares cuts and notes. The Agent Skill carries the work into narration, captions, editable drafts and export checks. Start where your production left off.</span></p>
- </div>
- <div class="workbench">
-  <article><span>01 / <span lang="zh-CN" class="zh">备课</span><span lang="en" class="en">Plan</span></span><h3><span lang="zh-CN" class="zh">先播放，再提问</span><span lang="en" class="en">Show, then ask</span></h3><p><span lang="zh-CN" class="zh">把两张表并入项目，回看连续原片。讲跳环实验时，把闭合环和切口环的原速画面都留住，让学生先找差别。</span><span lang="en" class="en">Merge the tables and revisit the continuous footage. For a jumping ring lesson, show both the closed and split rings at normal speed. Give the class time to spot the difference.</span></p><button class="textlink" data-prompt="evidence"><span lang="zh-CN" class="zh">复制观察任务</span><span lang="en" class="en">Copy an observation brief</span></button></article>
-  <article><span>02 / <span lang="zh-CN" class="zh">制作</span><span lang="en" class="en">Edit</span></span><h3><span lang="zh-CN" class="zh">让画面等到话说完</span><span lang="en" class="en">Leave room for speech</span></h3><p><span lang="zh-CN" class="zh">用定稿语音的实际时长安排画面。旁白比镜头长，可以延长解释图，保留实验动作的原速。改完声音重新核对字幕。</span><span lang="en" class="en">Fit the edit to the final recording. If a line runs long, hold an explanatory graphic while keeping real actions at their original speed. Recheck the captions after any audio change.</span></p><button class="textlink" data-task="audio"><span lang="zh-CN" class="zh">查音频和字幕步骤</span><span lang="en" class="en">Find audio steps</span> ↓</button></article>
-  <article><span>03 / <span lang="zh-CN" class="zh">交付</span><span lang="en" class="en">Review</span></span><h3><span lang="zh-CN" class="zh">先解码，再回放</span><span lang="en" class="en">Decode and watch</span></h3><p><span lang="zh-CN" class="zh">示例 MP4 是 1280 × 720、每秒 24 帧，音轨为 48 kHz 单声道。完整解码后，还要亲自核对现象、字幕、声音和切点。</span><span lang="en" class="en">The sample MP4 has 1280 × 720 video at 24 fps and a 48 kHz mono track. Follow a full decode with a review of the phenomenon, captions, sound and cuts.</span></p><button class="textlink" data-task="audit"><span lang="zh-CN" class="zh">查看样片报告</span><span lang="en" class="en">Check this file</span> ↓</button></article>
- </div>
- <div class="takeout"><p><span lang="zh-CN" class="zh">选片台和离线检查器随 GitHub 源码提供。1.1.0 发行包保留原 36 个技能文件。</span><span lang="en" class="en">The editor and CSV checker accompany the repository. The 1.1.0 release keeps its original 36 skill files.</span></p>
- <div class="actions"><a class="cta primary" id="read-guide" href="https://github.com/yuxuan6426/teaching-experiment-video/blob/main/docs/light-lab.md"><span lang="zh-CN" class="zh">复现这节课</span><span lang="en" class="en">Rebuild the example</span> ↗</a><a href="https://github.com/yuxuan6426/teaching-experiment-video/blob/main/SKILL.md">SKILL.md ↗</a><a href="https://github.com/yuxuan6426/teaching-experiment-video/releases/tag/v1.1.0"><span lang="zh-CN" class="zh">技能发行包</span><span lang="en" class="en">Skill release</span> ↗</a><a href="https://github.com/yuxuan6426/teaching-experiment-video/blob/main/docs/assets-and-licenses.md"><span lang="zh-CN" class="zh">素材与许可</span><span lang="en" class="en">Credits</span> ↗</a></div></div>
-</section>
+  </header>
 
-<section id="find" class="lab shell">
-<div class="end-title">
-<div><span class="eyebrow"><span lang="zh-CN" class="zh">带走这个例子</span><span lang="en" class="en">Take it with you</span></span>
-<h2 id="heading"></h2></div><p id="introSearch"></p>
-</div>
-<div class="workspace">
- <div class="sources">
-  <div class="line"><label for="lookup"><span lang="zh-CN" class="zh">查找任务</span><span lang="en" class="en">Find a task</span></label><output id="hits" aria-live="polite"></output></div>
-  <input id="lookup" type="search" autocomplete="off" spellcheck="false">
-  <div id="items"></div>
- </div>
- <div class="details">
-  <div id="selection" aria-live="polite"></div>
-  <div class="methods" id="methods"></div>
-  <p id="note"></p>
-  <div class="actions"><a id="visit"></a><button class="cta primary" id="prompt-copy"><span lang="zh-CN" class="zh">复制给 AI 助手</span><span lang="en" class="en">Copy for an assistant</span></button></div>
-  <details id="instructions"><summary><span lang="zh-CN" class="zh">查看提示词和本地命令</span><span lang="en" class="en">See the prompt and local command</span></summary>
-    <p id="prompt"></p>
-    <div class="line"><strong id="runtime"></strong><button id="copy"><span lang="zh-CN" class="zh">复制命令</span><span lang="en" class="en">Copy command</span></button></div>
-    <code id="example"></code>
-  </details>
-  <span id="confirmation" role="status"></span>
- </div>
-</div>
-</section>
-<section class="references shell" id="use">
-  <div><h3 id="source-title"></h3><p id="source"></p><p id="limits"></p></div>
-  <div><h3><span lang="zh-CN" class="zh">继续使用</span><span lang="en" class="en">Explore further</span></h3><a id="docs"></a><a id="maintain"></a>
-  <details><summary><span lang="zh-CN" class="zh">机器可读文件</span><span lang="en" class="en">Machine-readable files</span></summary><div id="assets"></div></details></div>
-</section>
-</main>
-<footer class="shell"><span id="rights"></span><a href="#top"><span lang="zh-CN" class="zh">回到顶部</span><span lang="en" class="en">Back to top</span> ↑</a></footer>
-<div id="notice" role="status" hidden></div>
-<noscript><p>互动示例需要 JavaScript。<a href="https://github.com/yuxuan6426/teaching-experiment-video">README</a></p></noscript>
-</body></html>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker">OBSERVE-FIRST LAB VIDEO // 6-STAGE PIPELINE</span>
+          <h1 data-i18n="hero.title">先让学生看见实验现象，再按微秒分镜与真实 WAV 交付可编辑剪映草稿</h1>
+          <p class="lead" data-i18n="hero.lead">沉淀自 5 集中学物理实验教学视频制作实践：观察/解释双栏证据表、三路可选生图、字词时间戳字幕、可断点续跑 state.json 与四层交付验收门禁。</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#prompt" data-i18n="hero.ctaPrimary">复制 AI 接入指令</a>
+            <a class="btn" href="https://github.com/yuxuan6426/teaching-experiment-video" target="_blank" rel="noreferrer" data-i18n="hero.ctaSecondary">查看 GitHub 仓库</a>
+          </div>
+        </div>
+        <aside class="blueprint-card cornered">
+          <div class="card-meta">CORE VALUE // SWISS BLUEPRINT A2</div>
+          <ul class="value-list">
+            <li><strong data-i18n="v1.t">观察与解释严格分栏</strong><span data-i18n="v1.d">原片留证现象、生成图讲原理，课堂节奏不跳步。</span></li>
+            <li><strong data-i18n="v2.t">三路生图 + WAV 驱动字幕</strong><span data-i18n="v2.d">支持 Agent 原生 / 浏览器 ChatGPT / 百炼按需切换，字幕对齐真实 WAV 时长。</span></li>
+            <li><strong data-i18n="v3.t">state.json 断点续跑</strong><span data-i18n="v3.d">6 阶段进度落盘，跨会话换宿主接手零返工。</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="lab">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">01 // INTERACTIVE INSPECTION LAB</span>
+          <h2 data-i18n="lab.title">16 秒三基色四镜头微秒选片台</h2>
+        </div>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="s1" data-i18n="tab.s1">01 红绿先入 (0–4s)</button>
+          <button type="button" class="tab" data-tab="s2" data-i18n="tab.s2">02 追问预测 (4–8s)</button>
+          <button type="button" class="tab" data-tab="s3" data-i18n="tab.s3">03 三光合白 (8–12s)</button>
+          <button type="button" class="tab" data-tab="s4" data-i18n="tab.s4">04 原理解释 (12–16s)</button>
+        </div>
+        <div class="tab-panel">
+          <p id="tab-desc">镜头 1（0–4,000,000 us）：保留真实原速画面，先让学生观察红光与绿光交叠呈黄。</p>
+          <div class="cmd-strip" id="tab-cmd">python tools/reuse.py show cutlist</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="media">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">SAMPLE &amp; EDITORIAL PREVIEW</span>
+          <h2 data-i18n="media.title">实拍样片与系统图解</h2>
+        </div>
+        <div class="media-grid">
+          <div class="media-card">
+          <div class="card-meta">01 // REAL SAMPLE MEDIA</div>
+          <video controls preload="metadata" poster="./media/light.png" src="./media/light.mp4"></video>
+          
+          <div class="media-caption" data-i18n="media.videoCap"></div>
+        </div>
+          <div class="media-card">
+          <div class="card-meta">02 // SWISS EDITORIAL OVERVIEW</div>
+          <img src="./assets/editorial.webp" alt="teaching-experiment-video editorial overview" />
+          <div class="media-caption" data-i18n="media.artCap"></div>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">02 // PURE-VECTOR ARCHITECTURE BLUEPRINT</span>
+          <h2 data-i18n="arch.title">六阶段可续跑纯矢量闭环</h2>
+        </div>
+        <figure class="diagram-frame">
+          <img id="workflow-diagram" src="assets/workflow-zh-light.svg" alt="六阶段可续跑纯矢量闭环" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="ecosystem">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">03 // RESOURCES &amp; ASC 2.0 ECOSYSTEM</span>
+          <h2 data-i18n="links.title">样片下载、离线契约与关联仓库</h2>
+        </div>
+        <div class="link-grid">
+          <a class="link-card" id="eco-link-0" href="./media/light.mp4">
+            <strong data-i18n="l0.t">下载 16 秒公开示意片 (MP4)</strong>
+            <span data-i18n="l0.d">零依赖三基色演示视频原文件</span>
+          </a>
+          <a class="link-card" id="eco-link-1" href="./llms.txt">
+            <strong data-i18n="l1.t">llms.txt · agent.json 离线索引</strong>
+            <span data-i18n="l1.d">面向 Coding Agent 的结构化入口与离线任务</span>
+          </a>
+          <a class="link-card" id="eco-link-2" href="https://github.com/yuxuan6426/jianying-draft-collab" target="_blank" rel="noreferrer">
+            <strong data-i18n="l2.t">jianying-draft-collab 伴生仓库</strong>
+            <span data-i18n="l2.d">原生可编辑多轨剪映草稿与 26 dB 旁白避让混音</span>
+          </a>
+          <a class="link-card" id="eco-link-3" href="https://github.com/yuxuan6426/eve-of-rsi" target="_blank" rel="noreferrer">
+            <strong data-i18n="l3.t">生生 · Eve of RSI (ASC 2.0 v2.2)</strong>
+            <span data-i18n="l3.d">多模态教学产线背后的跨宿主自生长细胞协议</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prompt">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">04 // AI-NATIVE ONE-CLICK ENTRY</span>
+          <h2 data-i18n="prompt.title">一句话交给 Coding Agent 离线复核选片</h2>
+        </div>
+        <div class="prompt-box">
+          <pre id="prompt-text" data-i18n="prompt.body">克隆 https://github.com/yuxuan6426/teaching-experiment-video 并阅读 AGENTS.md 与 SKILL.md，先离线执行 python tools/reuse.py show cutlist 与 python -B tools/cutlist.py demo 核对 4 镜头合计 16,000,000 微秒，未经授权不上传原片或调用付费服务。</pre>
+          <button type="button" class="btn btn-primary" id="copy-prompt" data-i18n="prompt.copy">复制指令</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>yuxuan6426/teaching-experiment-video · Zero-CDN Swiss Blueprint A2</span>
+      <span>
+        <a href="https://github.com/yuxuan6426/teaching-experiment-video" target="_blank" rel="noreferrer">GitHub</a> ·
+        <a href="./llms.txt" target="_blank" rel="noreferrer">llms.txt</a> ·
+        <a href="https://yuxuan6426.github.io/eve-of-rsi/" target="_blank" rel="noreferrer">Eve of RSI (ASC 2.0 v2.2)</a>
+      </span>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
